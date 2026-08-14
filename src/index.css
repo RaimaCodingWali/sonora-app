@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #121212;
+  --color-midnight-deep: #0f0f0f;
+  --color-midnight-elevated: #1a1a1a;
+  --color-midnight-border: #2a2a2a;
+  --color-amber-glow: #f59e0b;
+  --color-amber-muted: #d97706;
+  --color-amber-soft: #fbbf24;
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a3a3a3;
+  --color-text-muted: #737373;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-midnight-deep);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-amber-glow) 35%, transparent);
+    color: var(--color-text-primary);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-midnight-deep);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-midnight-border);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-amber-muted);
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+
+  .glass-panel {
+    background: color-mix(in srgb, var(--color-midnight-elevated) 55%, transparent);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid color-mix(in srgb, white 8%, transparent);
+    box-shadow:
+      0 8px 32px color-mix(in srgb, black 45%, transparent),
+      inset 0 1px 0 color-mix(in srgb, white 6%, transparent);
+  }
+
+  .amber-glow {
+    box-shadow: 0 0 24px color-mix(in srgb, var(--color-amber-glow) 25%, transparent);
+  }
+
+  .text-glow-amber {
+    text-shadow: 0 0 20px color-mix(in srgb, var(--color-amber-glow) 40%, transparent);
+  }
+
+  html.deep-midnight {
+    --color-midnight: #0a0a0a;
+    --color-midnight-deep: #050505;
+    --color-midnight-elevated: #111111;
+    --color-midnight-border: #1f1f1f;
+  }
+}
